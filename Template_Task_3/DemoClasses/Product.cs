@@ -17,6 +17,6 @@ public class Product
 
     public override string ToString()
     {
-        return $"{Code}: {Name}, {Price} kr, saldo: {Stock}";
+        return $"{Code}: {Name}, {Price:F2} kr, saldo: {Stock}";
     }
 }

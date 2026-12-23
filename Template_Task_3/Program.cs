@@ -1,5 +1,6 @@
 ﻿using Template_Task_3.DemoClasses;
 using Template_Task_3.Helpers;
+using Template_Task_3.Services;
 using Template_Task_3.StackAndHeap;
 
 namespace Template_Task_3;
@@ -8,9 +9,6 @@ internal class Program
 {
     // Dictionary: snabb uppslagning av produkter via produktkod (key = kod, value = produkt)
     static Dictionary<string, Product> products = new Dictionary<string, Product>();
-
-    // List: enkel logg över vad som hänt i programmet — ordnad och växer dynamiskt
-    static List<string> logMessages = new List<string>();
 
     // Queue: FIFO — kunder betjänas i den ordning de ställde sig i kön
     static Queue<Customer> customerQueue = new Queue<Customer>();
@@ -160,7 +158,16 @@ internal class Program
         // Lägg till minst 10 produkter i products-dictionaryn.
         // Välj egna koder, namn, priser och lagersaldon.
 
-
+        products["KAFFE"] = new Product("KAFFE", "Kaffe", 15.00m, 50);
+        products["JUICE"] = new Product("JUICE", "Juice", 10.00m, 100);
+        products["MJÖLK"] = new Product("MJÖLK", "Mjölk", 5.00m, 25);
+        products["VATTEN"] = new Product("VATTEN", "Vatten", 1.00m, 250);
+        products["BRÖD"] = new Product("BRÖD", "Bröd", 8.00m, 33);
+        products["KAKA"] = new Product("KAKA", "Kaka", 6.00m, 18);
+        products["TÅRTA"] = new Product("TÅRTA", "Tårta", 20.00m, 7);
+        products["BANAN"] = new Product("BANAN", "Banan", 3.00m, 10);
+        products["ÄPPLE"] = new Product("ÄPPLE", "Äpple", 2.00m, 22);
+        products["PÄRON"] = new Product("PÄRON", "Päron", 4.00m, 32);
     }
 
     static void PrintProducts()
@@ -174,16 +181,23 @@ internal class Program
         // Lagervärde för en produkt:
         // product.Price * product.Stock
 
+        foreach (var product in products)
+        {
+            decimal stockValue = product.Value.Price * product.Value.Stock;
 
+            Console.WriteLine($"Produktkod: {product.Value.Code}\tNamn: {product.Value.Name}\tPris: {product.Value.Price} kr\tLagersaldo: {product.Value.Stock} st\tLagervärde: {stockValue:F2} kr"); // F2, skriver ut två decimaler
+        }
+    
+            
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
-    }
+        Console.WriteLine("Svar på frågan:\nDictionary passar bra för ett produktregister för att varje produkt är unik och gör det enklare att hitta en produkt i ett register genom att bara ange deras Key-namn istället för att till exempel loopa genom en lista.");
+     }
 
     static void FindProduct()
     {
-        Console.Write("Ange produktkod: ");
-        
+        // Console.Write("Ange produktkod: ");
+
 
         // TODO:
         // Hämta produktens code
@@ -192,17 +206,29 @@ internal class Program
         // Om produkten finns, skriv ut den.
         // Om produkten saknas, skriv ett felmeddelande.
 
-        Console.WriteLine("TODO: Implementera FindProduct.");
+        string productCode = InputHelpers.ReadProductCode("Ange produktkod: "); // ReadProductCode() kör ReadString() och gör om till ToUpper()
+
+        if (products.TryGetValue(productCode, out Product? value))
+        {
+            Console.WriteLine(value);
+        }
+        else
+        {
+            Console.WriteLine($"Tyvärr, vi kunde inte hitta produkten \"{productCode}\" som du sökte efter.");
+        }
+
+
+        // Console.WriteLine("TODO: Implementera FindProduct.");
 
         // Fråga:
         // Varför är TryGetValue bättre än att skriva products[code] direkt?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar på frågan:\nTryGetValue kontrollerar om key finns (om key finns så hämtar vi värdet), vilket products[code] inte gör. Om key saknas när vi använder products[code] så kan applikationen krasha om hantering av ett exception inte hanteras korrekt.");
     }
 
     static void AddProduct()
     {
-        Console.WriteLine("TODO: Implementera AddProduct.");
-      
+        // Console.WriteLine("TODO: Implementera AddProduct.");
+
         // TODO:
         // Läs in produktkod.
         // Gör produktkoden till stora bokstäver med .ToUpper().
@@ -214,9 +240,29 @@ internal class Program
         // Lägg till produkten i products-dictionaryn.
         // Lägg till ett loggmeddelande i logMessages.
 
+        string productCode = InputHelpers.ReadProductCode("Ange den produktkod som du vill lägga till: ");
+
+        if (products.ContainsKey(productCode)) // Finns bara behov att kontrollera om key finns, räcker med ContainsKey metoden
+        {
+            Console.WriteLine($"Produkt \"{productCode}\" kan inte läggas till i produktregistret. Den finns redan i registret.");
+        }
+        else
+        {
+            string productName = InputHelpers.ReadString("Ange namn på produkten: ");
+            productName = char.ToUpper(productName[0]) + productName.Substring(1).ToLower(); // Den första bokstaven i versal och resten små bokstäver
+            decimal productPrice = InputHelpers.ReadDecimal("Ange pris på produkten: ");
+            int productStock = InputHelpers.ReadInt("Ange lagersaldo på produkten: ");
+
+            products[productCode] = new Product(productCode, productName, productPrice, productStock);
+
+            LogMessages.AddLog($"Produkt \"{productName}\" (produktkod: {productCode}) har lagts till i produktregistret."); // Se loggen -> LogMessages.PrintLog()
+
+            Console.WriteLine($"Produkt \"{productName}\" har lagts till i produktregistret. ");
+        }
+
         // Fråga:
         // Vad är nyckeln och vad är värdet i products?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar på frågan:\nNyckeln är produktkoden och värdet är Product-objektet som innehåller namn, pris och lagersaldo.");
     }
 
     static void ChangeStock()

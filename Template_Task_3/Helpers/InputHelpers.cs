@@ -46,16 +46,21 @@ public static class InputHelpers
         do
         {
             Console.Write(message);
-            string input = Console.ReadLine() ?? string.Empty;
+            string input = Console.ReadLine()?.Trim() ?? string.Empty;
 
-            if (!string.IsNullOrWhiteSpace(input))
+            if (!string.IsNullOrWhiteSpace(input)) 
             {
-                return input.Trim();
+                return input;
             }
 
-            Console.WriteLine("Du måste skriva något.");
+            Console.WriteLine("Du måste skriva något."); 
         }
         while (true);
 
+    }
+
+    public static string ReadProductCode(string message)
+    {
+        return ReadString(message).ToUpper();
     }
 }
