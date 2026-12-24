@@ -25,7 +25,7 @@ internal class Program
 
         bool running = true;
 
-       do
+        do
         {
             PrintMenu();
 
@@ -127,7 +127,7 @@ internal class Program
             Console.ReadKey();
             Console.Clear();
         }
-        while(running);
+        while (running);
     }
 
     static void PrintMenu()
@@ -187,12 +187,12 @@ internal class Program
 
             Console.WriteLine($"Produktkod: {product.Value.Code}\tNamn: {product.Value.Name}\tPris: {product.Value.Price} kr\tLagersaldo: {product.Value.Stock} st\tLagervärde: {stockValue:F2} kr"); // F2, skriver ut två decimaler
         }
-    
-            
+
+
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
         Console.WriteLine("Svar på frågan:\nDictionary passar bra för ett produktregister för att varje produkt är unik och gör det enklare att hitta en produkt i ett register genom att bara ange deras Key-namn istället för att till exempel loopa genom en lista.");
-     }
+    }
 
     static void FindProduct()
     {
@@ -255,9 +255,11 @@ internal class Program
 
             products[productCode] = new Product(productCode, productName, productPrice, productStock);
 
-            LogMessages.AddLog($"Produkt \"{productName}\" (produktkod: {productCode}) har lagts till i produktregistret."); // Se loggen -> LogMessages.PrintLog()
+            string message = $"Produkt \"{productName}\" (produktkod: {productCode}) har lagts till i produktregistret.";
 
-            Console.WriteLine($"Produkt \"{productName}\" har lagts till i produktregistret. ");
+            LogMessages.AddLog(message); // Se loggen -> LogMessages.PrintLog()
+
+            Console.WriteLine(message);
         }
 
         // Fråga:
@@ -267,7 +269,7 @@ internal class Program
 
     static void ChangeStock()
     {
-        Console.WriteLine("TODO: Implementera ChangeStock.");
+        // Console.WriteLine("TODO: Implementera ChangeStock.");
         // TODO:
         // Läs in produktkod.
         // Slå upp produkten med TryGetValue.
@@ -276,6 +278,39 @@ internal class Program
         // Ändra produktens Stock. Validera även i product
         // 
         // Logga ändringen.
+
+
+        string productCode = InputHelpers.ReadProductCode("Ange den produktkod som du vill ändra lagersaldo på: ");
+
+        if (products.TryGetValue(productCode, out Product? value))
+        {
+            Console.WriteLine(value);
+            int newStock = InputHelpers.ReadInt($"Ange nytt lagersaldo på produkten {value.Code}: ");
+
+            // Validering
+            if (newStock < 0)
+            {
+                Console.WriteLine("Lagersaldot kan inte vara negativt.");
+            }
+            else if (value.Stock == newStock)
+            {
+                Console.WriteLine("Det angivna lagersaldot är samma som produktens nuvarande lagersaldo.");
+            }
+            else
+            {
+                value.Stock = newStock; // Ändra produktens Stock med det nya värdet
+
+                string message = $"Lagersaldot för produkt \"{value.Name}\" (produktkod: {value.Code}) har uppdaterats till {newStock}.";
+
+                LogMessages.AddLog(message);
+
+                Console.WriteLine(message);
+            }
+        }
+        else
+        {
+            Console.WriteLine($"Tyvärr, vi kunde inte hitta produkten \"{productCode}\" som du angav.");
+        }
 
     }
 
@@ -332,7 +367,7 @@ internal class Program
     static void AddCustomerToQueue()
     {
         Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
-        
+
         // TODO:
         // Läs in kundens namn (använd InputHelpers.ReadString).
         // Skapa ett Customer-objekt med namnet.
@@ -348,7 +383,7 @@ internal class Program
     static void ServeNextCustomer()
     {
         Console.WriteLine("TODO: Implementera ServeNextCustomer.");
-        
+
         // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
         // Om den inte är tom:
@@ -449,17 +484,18 @@ internal class Program
 
     static void PrintLog()
     {
-        Console.WriteLine("=== Logg ===");
+        // Console.WriteLine("=== Logg ===");
 
         // TODO:
         // Om logMessages är tom, skriv "Inga loggmeddelanden finns."
         // Annars: loopa igenom logMessages och skriv ut varje meddelande.
 
-        Console.WriteLine("TODO: Implementera PrintLog.");
+        // Console.WriteLine("TODO: Implementera PrintLog.");
+        LogMessages.PrintLog();
 
         // Fråga:
         // Varför passar List bra för loggmeddelanden?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar på frågan:\nList fungerar bättre än t.ex. Array då List är dynamisk och kan växa/minska på storleken enklare än Array där det är fast storlek.");
     }
 
     static void ListLab()
@@ -634,7 +670,7 @@ internal class Program
             Console.WriteLine("Strängen är INTE välformad.");
         }
 
-        
+
     }
 
     static bool CheckParentheses(string text)

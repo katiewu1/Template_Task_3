@@ -19,9 +19,14 @@ namespace Template_Task_3.Services
         {
             Console.WriteLine("=== Händelselogg ===");
 
-            foreach (string message in logMessages)
+            if (logMessages.Count == 0)
+                Console.WriteLine("Inga loggmeddelanden finns.");
+            else
             {
-                Console.WriteLine(message);
+                foreach (string message in logMessages)
+                {
+                    Console.WriteLine(message);
+                }
             }
         }
     }
