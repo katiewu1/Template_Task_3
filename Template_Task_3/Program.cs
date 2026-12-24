@@ -257,9 +257,7 @@ internal class Program
 
             string message = $"Produkt \"{productName}\" (produktkod: {productCode}) har lagts till i produktregistret.";
 
-            LogMessages.AddLog(message); // Se loggen -> LogMessages.PrintLog()
-
-            Console.WriteLine(message);
+            ConsoleHelper.LogAndDisplay(message); // Se händelseloggen -> LogMessages.PrintLog()
         }
 
         // Fråga:
@@ -302,9 +300,7 @@ internal class Program
 
                 string message = $"Lagersaldot för produkt \"{value.Name}\" (produktkod: {value.Code}) har uppdaterats till {newStock}.";
 
-                LogMessages.AddLog(message);
-
-                Console.WriteLine(message);
+                ConsoleHelper.LogAndDisplay(message);
             }
         }
         else
@@ -399,11 +395,9 @@ internal class Program
 
         string message = $"Kunden {customerName} har lagts till i kön.\nPlats i kön: {customerQueue.Count}";
 
-        Console.WriteLine(message);
+        ConsoleHelper.LogAndDisplay(message);
 
-        LogMessages.AddLog(message);
-        
-        
+
         // Fråga:
         // Vad betyder FIFO?
         Console.WriteLine("Svar på frågan:\nFIFO = First In First Out.");
@@ -411,7 +405,7 @@ internal class Program
 
     static void ServeNextCustomer()
     {
-        Console.WriteLine("TODO: Implementera ServeNextCustomer.");
+        // Console.WriteLine("TODO: Implementera ServeNextCustomer.");
 
         // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
@@ -420,9 +414,22 @@ internal class Program
         // Skriv ut vilken kund som blev betjänad.
         // Lägg till ett loggmeddelande i logMessages.
 
+        if (customerQueue.Count == 0)
+        {
+            Console.WriteLine("Ingen kö.");
+        }
+        else
+        {
+            Customer servedCustomer = customerQueue.Dequeue();
+
+            string message = $"Kunden {servedCustomer.Name} blev betjänad.";
+
+            ConsoleHelper.LogAndDisplay(message);
+        }
+
         // Fråga:
         // Varför passar Queue bättre än Stack för en kundkö?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar på frågan:\nQueue hanterar i den ordning de ställer sig i kön (FIFO - First In First Out), medans i en Stack så hamnar den senaste först i kön.");
     }
 
     static void PrintCustomerQueue()
