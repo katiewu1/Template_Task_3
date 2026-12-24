@@ -349,11 +349,26 @@ internal class Program
         // Jämför sedan de två metoderna — vad händer om du behöver lägga till
         // en femte produkt? Vilken metod är enklare att utöka?
 
+        Dictionary<string, decimal> prices = new Dictionary<string, decimal>();
+
+        prices["KAF"] = 15.00m;
+        prices["TE"] = 12.00m;
+        prices["BUL"] = 18.00m;
+        prices["MCK"] = 35.00m;
+
+        if (prices.TryGetValue(code, out decimal price))
+        {
+            Console.WriteLine($"Produktkod \"{code}\" har pris {price} kr");
+
+            return price;
+        }
+        Console.WriteLine($"Produktkod \"{code}\" finns inte.");
+
         // Fråga:
         // Varför är Dictionary-lösningen bättre än många if/else-satser?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
-
-        return -1;
+        Console.WriteLine("Svar på frågan:\nDet är mer överskådligt med en Dictionary än många if/else-satser. Det blir mer lättläst och enklare att underhålla, till exempel enklare att lägga till nya produkter och inte behöva lägga till ytterligare ett villkor och dessutom kan man söka efter priset/värdet med hjälp av key/nyckel som i det här fallet är produktkoden.");
+                
+        return -1; // Returnera -1 när produktkoden inte finns
     }
 
     #endregion
