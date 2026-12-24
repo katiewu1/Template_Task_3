@@ -381,7 +381,7 @@ internal class Program
 
     static void AddCustomerToQueue()
     {
-        Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
+        // Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
 
         // TODO:
         // Läs in kundens namn (använd InputHelpers.ReadString).
@@ -390,9 +390,23 @@ internal class Program
         // Skriv ut att kunden lagts till och vilken plats i kön de har.
         // Lägg till ett loggmeddelande i logMessages.
 
+        string customerName = InputHelpers.ReadString("Ange kundens namn: ");
+
+        // Skapa Customer-objekt med namnet
+        Customer customer = new Customer(customerName);
+
+        customerQueue.Enqueue(customer);
+
+        string message = $"Kunden {customerName} har lagts till i kön.\nPlats i kön: {customerQueue.Count}";
+
+        Console.WriteLine(message);
+
+        LogMessages.AddLog(message);
+        
+        
         // Fråga:
         // Vad betyder FIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar på frågan:\nFIFO = First In First Out.");
     }
 
     static void ServeNextCustomer()
