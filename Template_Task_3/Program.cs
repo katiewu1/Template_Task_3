@@ -1,4 +1,5 @@
-﻿using System.Diagnostics.Metrics;
+﻿using System.Collections;
+using System.Diagnostics.Metrics;
 using Template_Task_3.DemoClasses;
 using Template_Task_3.Helpers;
 using Template_Task_3.Services;
@@ -492,11 +493,51 @@ internal class Program
         // Bestäm om kunden ska tas bort från kön efter köp eller inte.
         // Motivera ditt val i kommentar.
 
-        Console.WriteLine("TODO: Implementera SellProduct.");
+        // Console.WriteLine("TODO: Implementera SellProduct.");
 
-        // Fråga:
-        // Varför sparar vi försäljningar i en Stack?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        if (customerQueue.Count == 0)
+        {
+            Console.WriteLine("Det finns ingen kö.");
+        }
+        else
+        {
+            Customer customerInfo = customerQueue.Peek();
+            string nextCustomerName = customerInfo.Name;
+
+            Console.WriteLine($"Näst på tur i kön: {nextCustomerName}");
+
+            string productCode = InputHelpers.ReadProductCode("Ange produktkod: "); 
+
+            if (products.TryGetValue(productCode, out Product? value))
+            {
+                if (value.Stock > 0)
+                {
+                    value.Stock--;
+
+                    Sale sale = new Sale(value.Code, value.Name, value.Price, nextCustomerName);
+
+                    saleHistory.Push(sale);
+
+                    customerQueue.Dequeue(); // Jag väljer att ta bort kunden ur kön efter köp, så nästa kund hamnar först i kön.
+
+                    string message = $"Kunden {nextCustomerName} har köpt produkt \"{value.Name}\". Lagersaldot är nu {value.Stock}. Kunden {nextCustomerName} tas bort ur kön.";
+                    
+                    ConsoleHelper.LogAndDisplay(message);
+                }
+                else
+                {
+                    Console.WriteLine($"Tyvärr är produkt {value.Name} slutsåld.");
+                }
+            }
+            else
+            {
+                Console.WriteLine($"Tyvärr, vi kunde inte hitta produkten \"{productCode}\" som du sökte efter.");
+            }
+        }
+
+            // Fråga:
+            // Varför sparar vi försäljningar i en Stack?
+            Console.WriteLine("Svar på frågan:\nVi sparar försäljningar i en Stack så den senaste försäljningen hamnar först i listan.");
     }
 
     static void UndoLastSale()
