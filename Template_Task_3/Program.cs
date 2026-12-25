@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Diagnostics.Metrics;
+using System.Security;
 using Template_Task_3.DemoClasses;
 using Template_Task_3.Helpers;
 using Template_Task_3.Services;
@@ -542,7 +543,7 @@ internal class Program
 
     static void UndoLastSale()
     {
-        Console.WriteLine("TODO: Implementera UndoLastSale.");
+        // Console.WriteLine("TODO: Implementera UndoLastSale.");
 
         // TODO:
         // Kontrollera om saleHistory är tom — skriv meddelande om den är det.
@@ -552,9 +553,35 @@ internal class Program
         // Öka produktens Stock med 1.
         // Logga vad som ångrades i logMessages.
 
+        if (saleHistory.Count == 0)
+        {
+            Console.WriteLine("Det finns ingen säljhistorik.");
+        }
+        else
+        {
+            Sale lastSale = saleHistory.Peek();  // Vill hämta och inte ta bort förrän vi har hittat produkten i vår products Dictionary
+
+            string productCode = lastSale.ProductCode;
+
+            if (products.TryGetValue(productCode, out Product? value))
+            {
+                value.Stock++;
+
+                saleHistory.Pop(); // Ta bort senaste försäljningen
+
+                string message = $"Den senaste försäljningen av produkt \"{value.Name}\" har ångrats. Lagersaldot har uppdaterats till {value.Stock}.";
+
+                ConsoleHelper.LogAndDisplay(message);
+            }
+            else
+            {
+                Console.WriteLine($"Produkt \"{productCode}\" hittas inte.");
+            }
+        }
+
         // Fråga:
         // Vad betyder LIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar på frågan:\nLIFO - Last In First Out");
     }
 
     static void ReverseTextLab()
