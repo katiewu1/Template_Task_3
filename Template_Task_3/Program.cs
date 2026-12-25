@@ -1,4 +1,5 @@
-﻿using Template_Task_3.DemoClasses;
+﻿using System.Diagnostics.Metrics;
+using Template_Task_3.DemoClasses;
 using Template_Task_3.Helpers;
 using Template_Task_3.Services;
 using Template_Task_3.StackAndHeap;
@@ -416,7 +417,7 @@ internal class Program
 
         if (customerQueue.Count == 0)
         {
-            Console.WriteLine("Ingen kö.");
+            Console.WriteLine("Det finns ingen kö.");
         }
         else
         {
@@ -448,7 +449,22 @@ internal class Program
         //
         // Tips: foreach fungerar på Queue utan att ta bort elementen.
 
-        Console.WriteLine("TODO: Implementera PrintCustomerQueue.");
+        // Console.WriteLine("TODO: Implementera PrintCustomerQueue.");
+
+        if (customerQueue.Count == 0)
+        {
+            Console.WriteLine("Det finns ingen kö.");
+        }
+        else
+        {
+            int counter = 1;
+
+            foreach (Customer customer in customerQueue)
+            {
+                Console.WriteLine($"{counter}. {customer}");
+                counter++;
+            }
+        }
     }
 
     #endregion
