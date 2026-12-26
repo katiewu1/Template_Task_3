@@ -646,23 +646,41 @@ internal class Program
 
         // TODO:
         // Lägg till minst 4 egna varor med en loop.
+
+        for (int i = 0; i < 5; i++) // Frågar efter 5 varor (vill visa att Capacity ökar till 16 vid Count 9)
+        {
+            string item = InputHelpers.ReadString($"Ange vara {i + 1}: ");
+
+            shoppingList.Add(item);
+
+            PrintListInfo(shoppingList, $"Efter {item}");
+        }
+
         // Skriv ut hela listan.
+
+        Console.WriteLine("\n=== Inköpslista ===");
+
+        foreach (string item in shoppingList)
+        {
+            Console.WriteLine($"{item}");
+            
+        }
 
         // Fråga 1:
         // Vad betyder Count?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1:\nCount visar antalet element som finns i List.");
 
         // Fråga 2:
         // Vad betyder Capacity?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2:\nCapacity visar antalet element som får plats i List.");
 
         // Fråga 3:
         // Varför ökar inte Capacity med exakt 1 varje gång?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 3:\nIstället för att utöka Capacity på List efter varje ökning av Count så fördubblar man lagringsutrymmet vid behov.");
 
         // Fråga 4:
         // Minskar Capacity automatiskt när element tas bort?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 4:\nNej, Capacity minskar inte automatiskt när element tas bort.");
     }
 
     static void PrintListInfo(List<string> list, string message)
@@ -688,22 +706,36 @@ internal class Program
         // Skriv ut alla veckodagar med en for-loop.
         // Tips: använd weekdays.Length för att veta hur många element det finns.
 
+        Console.WriteLine("\n=== For ===");
+
+        for (int i = 0; i < weekdays.Length; i++)
+        {
+            Console.WriteLine(weekdays[i]);
+        }
+
         // TODO:
         // Skriv ut alla veckodagar med foreach.
 
-        Console.WriteLine("TODO: Implementera utskrifter i ArrayLab.");
+        // Console.WriteLine("TODO: Implementera utskrifter i ArrayLab.");
+
+        Console.WriteLine("\n=== Foreach ===");
+
+        foreach (string day in weekdays)
+        {
+            Console.WriteLine(day);
+        }
 
         // Fråga 1:
         // När passar en array bättre än en List?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1:\nArray passar bättre än List när man vet antalet element från början och inte kräver att storleken är dynamiskt.");
 
         // Fråga 2:
         // Vad händer om du försöker skriva weekdays[5]?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2:\nVi får ett error då arrayen weekdays har data mellan index 0 - 4. Index 5 ligger då utanför rangen.");
 
         // Fråga 3:
         // Varför måste arrayens storlek anges från början?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 3:\nArrayens storlek måste anges från början för att den har en fast storlek och det går inte att ändra i efterhand.");
     }
 
     #endregion
