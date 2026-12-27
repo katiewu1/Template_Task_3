@@ -765,7 +765,7 @@ internal class Program
 
         // Fråga:
         // Varför passar Dictionary bra när vi ska räkna ord?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar på frågan:\nDictionary passar bra här för vi kan spara varje unikt ord som en key. Det blir enkklare att söka efter ord och uppdatera dess värden.");
     }
 
     static Dictionary<string, int> CountWords(string text)
@@ -783,9 +783,27 @@ internal class Program
         // Om ordet redan finns i wordCounts → öka värdet med 1.
         // Annars → lägg till ordet med värdet 1.
 
+
+        string[] words = text.Split(new char[] { ' ', '.', '!', '?', ':', ';' },
+                          StringSplitOptions.RemoveEmptyEntries);
+
+        foreach (string word in words)
+        {
+            string wordLowerCase = word.ToLower();
+
+            if (wordCounts.TryGetValue(wordLowerCase, out int _)) // Behöver inte hämta värde/value här därför _
+            {
+                wordCounts[wordLowerCase]++;
+            }
+            else
+            {
+                wordCounts.Add(wordLowerCase, 1);
+            }    
+        }
+
         // Fråga:
         // Vad är nyckeln och vad är värdet i wordCounts?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar på frågan:\nNyckeln (key) är ordet och värdet (value) är hur många gånger ordet förekommer i textsträngen som användaren har skrivit.");
 
         return wordCounts;
     }
