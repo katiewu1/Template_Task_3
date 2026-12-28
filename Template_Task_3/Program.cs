@@ -55,11 +55,6 @@ internal class Program
                     ChangeStock();
                     break;
 
-                case MenuConstants.GetBetterPrice:
-                    Console.Write("Ange produktkod: ");
-                    GetPriceBetter(ReadLine.ToUpper());
-                    break;
-
                 case MenuConstants.AddCustomerToQueue:
                     AddCustomerToQueue();
                     break;
@@ -114,6 +109,11 @@ internal class Program
 
                 case MenuConstants.SaveLogToFile:
                     SaveLogToFile();
+                    break;
+
+                case MenuConstants.GetBetterPrice:
+                    Console.Write("Ange produktkod: ");
+                    GetPriceBetter(ReadLine.ToUpper());
                     break;
 
                 case MenuConstants.Exit:
