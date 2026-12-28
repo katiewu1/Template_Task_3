@@ -858,9 +858,38 @@ internal class Program
         //
         // Fråga:
         // Varför är Dictionary + Stack bättre än bara Stack med if/else för matchningen?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar på frågan:\nDet är smidigare att använda en Dictionary eftersom vi kan använda en key för att hitta det matchande värdet än att behöva skriva massa if/else-satser. Det blir mer skalbart också ifall vi vill kontrollera fler tecken än bara parenteser.");
 
-        return false;
+        Dictionary<char, char> parentheses = new Dictionary<char, char>()
+        {
+            {')', '(' },
+            {']', '[' },
+            {'}', '{' }
+        };
+
+        Stack<char> stack = new Stack<char>();
+
+        foreach (char c in text)
+        {
+            if (c == '(' || c == '[' || c == '{') // Öppnande parentes
+            {
+                stack.Push(c);
+            }
+            else if (c == ')' || c == ']' || c == '}') // Stängande parentes
+            {
+                if (stack.Count == 0)
+                {
+                    return false;
+                }
+                if (stack.Peek() != parentheses[c]) // När senaste öppnande parentes inte matchar med stängande parentes
+                {
+                    return false;
+                }
+                stack.Pop(); // När stängande parentes matchar med öppnande parentes -> ta bort från stacken
+            }
+        }
+
+        return stack.Count == 0; // När stacken är tom så har alla parenteser matchat med varandra med en tillhörande öppnande och stängande parentes.
     }
 
     // ============================================================
@@ -914,31 +943,31 @@ internal class Program
 
         // Fråga 1:
         // Varför ändras inte number1 när number2 ändras?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1:\nInt är en value type där number1 och number2 är helt två separata data som lagras i stacken. Så när vi tilldelar number1 till number2 så kopieras värdet, men de är separata kopior.");
 
         // Fråga 2:
         // Varför ändras inte score1.Points när score2.Points ändras?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2:\nSamma här. Struct är en value type. Datan i den ena kopieras till den andra, två separata kopior.");
 
         // Fråga 3:
         // Varför ändras product1.Stock när product2.Stock ändras?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 3:\nClass är en reference type där både product1.Points och product2.Points pekar mot samma referens i heapen. Så det som kopieras är själva referensen och inte själva objektet som value type gör.");
 
         // Fråga 4:
         // Är Product en value type eller reference type?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 4:\nProduct är en reference type då det är en class.");
 
         // Fråga 5:
         // Vad ligger på heapen i Product-exemplet?
-        Console.WriteLine("Svar 5: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 5:\nProduct-objektet (Code, Name, Price och Stock) ligger på heapen.");
 
         // Fråga 6:
         // Vad innebär det att två variabler kan peka på samma objekt?
-        Console.WriteLine("Svar 6: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 6:\nDet vill säga ifall vi ändrar värdet på ena variabeln så kommer även den andra variabeln att ändras då de båda variablerna pekar mot samma objekt, alltså innehåller referenser till samma objekt i heapen.");
 
         // Fråga 7:
         // Vad är skillnaden mellan stacken i minnet och Stack<T> som datastruktur?
-        Console.WriteLine("Svar 7: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 7:\nStacken i minnet är hur programmet sköter sitt interna minne, den som har koll på vilka anrop och metoder som körs. Medan Stack<T> är en datastruktur som programmerare använder i sin kod för att lösa problem.");
     }
 
     #endregion
