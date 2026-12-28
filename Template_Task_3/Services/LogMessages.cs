@@ -29,5 +29,20 @@ namespace Template_Task_3.Services
                 }
             }
         }
+
+        public static void SaveLogToFile()
+        {
+            if (logMessages.Count == 0)
+            {
+                Console.WriteLine("Det finns inga loggmeddelanden att spara.");
+            }
+            else
+            {
+                File.WriteAllLines("logg.txt", logMessages);
+                string filePath = Path.GetFullPath("logg.txt");
+
+                Console.WriteLine($"Sparade {logMessages.Count} rader till \"logg.txt\".\nFilen finns här: {filePath}");
+            }
+        }
     }
 }

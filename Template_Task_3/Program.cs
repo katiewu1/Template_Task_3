@@ -1003,13 +1003,13 @@ internal class Program
         // TODO:
         // När du har implementerat metoderna nedan kan du avkommentera raderna.
 
-        // Console.WriteLine($"RecursiveEven({n}) = {RecursiveEven(n)}");
-        // Console.WriteLine($"IterativeEven({n}) = {IterativeEven(n)}");
-        // Console.WriteLine($"FactorialRecursive({n}) = {FactorialRecursive(n)}");
-        // Console.WriteLine($"SumRecursive({n}) = {SumRecursive(n)}");
-        // Console.WriteLine($"SumIterative({n}) = {SumIterative(n)}");
-        // Console.WriteLine($"FibonacciRecursive({n}) = {FibonacciRecursive(n)}");
-        // Console.WriteLine($"FibonacciIterative({n}) = {FibonacciIterative(n)}");
+        Console.WriteLine($"recursiveeven({n}) = {RecursiveEven(n)}");
+        Console.WriteLine($"iterativeeven({n}) = {IterativeEven(n)}");
+        Console.WriteLine($"factorialrecursive({n}) = {FactorialRecursive(n)}");
+        Console.WriteLine($"sumrecursive({n}) = {SumRecursive(n)}");
+        Console.WriteLine($"sumiterative({n}) = {SumIterative(n)}");
+        Console.WriteLine($"fibonaccirecursive({n}) = {FibonacciRecursive(n)}");
+        Console.WriteLine($"fibonacciiterative({n}) = {FibonacciIterative(n)}");
 
         Console.WriteLine();
         Console.WriteLine("Trace av rekursion:");
@@ -1021,19 +1021,19 @@ internal class Program
 
         // Fråga 1:
         // Vad är ett basfall?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1:\nEtt basfall är ett villkor som gör att metoden avslutas vid rekursion.");
 
         // Fråga 2:
         // Varför måste en rekursiv metod ha ett basfall?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2:\nOm vi inte har ett basfall så skulle metoden fortsätta att anropa sig själv oändligt gånger tills programmet krashar.");
 
         // Fråga 3:
         // Vad händer på stacken när en metod anropar sig själv?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 3:\nVarje anrop sparas på stacken tills metoden är klar och returnerar sitt värde.");
 
         // Fråga 4:
         // Vilken version är mest minnesvänlig: rekursion eller iteration? Varför?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 4:\nIteration är mest minnesvänlig då den använder loopar istället för att spara massa anrop på stacken.");
     }
 
     static int RecursiveOdd(int n)
@@ -1042,13 +1042,14 @@ internal class Program
         {
             throw new ArgumentException("n måste vara större än 0.");
         }
-
-        if (n == 1)
+        else if (n == 1)
         {
-            return 1;
+            return 2;
         }
-
-        return RecursiveOdd(n - 1) + 2;
+        else
+        {
+            return RecursiveOdd(n - 1) + 2;
+        }
     }
 
     static int RecursiveEven(int n)
@@ -1063,7 +1064,18 @@ internal class Program
         // RecursiveEven(2) = 4
         // RecursiveEven(3) = 6
 
-        return 0;
+        if (n <= 0)
+        {
+            throw new ArgumentException("n måste vara större än 0");
+        }
+        else if (n == 1)
+        {
+            return 2;
+        }
+        else
+        {
+            return RecursiveEven(n - 1) + 2;
+        }
     }
 
     static int IterativeEven(int n)
@@ -1076,8 +1088,19 @@ internal class Program
         // IterativeEven(1) = 2
         // IterativeEven(2) = 4
         // IterativeEven(3) = 6
+        if (n <= 0)
+        {
+            throw new ArgumentException("n måste vara större än 0.");
+        }
 
-        return 0;
+        int result = 0;
+
+        for (int i = 1; i <= n; i++)
+        {
+            result += 2;
+        }
+
+        return result;
     }
 
     static int FactorialRecursive(int n)
@@ -1090,7 +1113,18 @@ internal class Program
         // Om n == 0 eller n == 1, returnera 1.
         // Annars returnera n * FactorialRecursive(n - 1).
 
-        return 0;
+        if (n < 0)
+        {
+            throw new ArgumentException("n får inte vara mindre än 0.");
+        }
+        else if (n == 0 || n == 1)
+        {
+            return 1;
+        }
+        else
+        {
+            return n * FactorialRecursive(n - 1);
+        }
     }
 
     static int SumRecursive(int n)
@@ -1102,7 +1136,18 @@ internal class Program
         // = 5 + 4 + 3 + 2 + 1
         // = 15
 
-        return 0;
+        if (n < 0)
+        {
+            throw new ArgumentException("n får inte vara mindre än 0.");
+        }
+        else if (n == 0)
+        {
+            return 0;
+        }
+        else
+        {
+            return n + SumRecursive(n - 1);
+        }
     }
 
     static int SumIterative(int n)
@@ -1110,7 +1155,19 @@ internal class Program
         // TODO:
         // Summera alla tal från 1 till n med en loop.
 
-        return 0;
+        if (n < 0)
+        {
+            throw new ArgumentException("n får inte vara mindre än 0.");
+        }
+
+        int sum = 0;
+
+        for (int i = 1; i <= n; i++)
+        {
+            sum += i;
+        }
+
+        return sum;
     }
 
     static int FibonacciRecursive(int n)
@@ -1124,7 +1181,23 @@ internal class Program
         // Om n == 1, returnera 1.
         // Annars returnera FibonacciRecursive(n - 1) + FibonacciRecursive(n - 2).
 
-        return 0;
+        if (n < 0)
+        {
+            throw new ArgumentException("n får inte vara mindre än 0.");
+        }
+        else if (n == 0)
+        {
+            return 0;
+        }
+
+        else if (n == 1)
+        {
+            return 1;
+        }
+        else
+        {
+            return FibonacciRecursive(n - 1) + FibonacciRecursive(n - 2);
+        }
     }
 
     static int FibonacciIterative(int n)
@@ -1133,7 +1206,34 @@ internal class Program
         // Implementera Fibonacci med loop.
         // Denna version ska vara mer minnesvänlig än den rekursiva.
 
-        return 0;
+        if (n < 0)
+        {
+            throw new ArgumentException("n får inte vara mindre än 0.");
+        }
+        else if (n == 0)
+        {
+            return 0;
+        }
+
+        else if (n == 1)
+        {
+            return 1;
+        }
+        else
+        {
+            int prev = 0;
+            int curr = 1;
+
+            for (int i = 2; i <= n; i++)
+            {
+                int next = prev + curr;
+
+                prev = curr;
+                curr = next;
+            }
+
+            return curr;
+        }
     }
 
     static int RecursiveOddWithTrace(int n)
@@ -1155,7 +1255,7 @@ internal class Program
 
     static int RecursiveOddWithDepth(int n, int depth)
     {
-        string indentation = new string(' ', depth * 2);
+        string indentation = new string(' ', depth * 2); // Varje gång metoden anropar sig själv ökar depth med 1. Om depth = 0 blir det 0 mellanslag, om depth = 1 blir det 2 mellanslag osv.
 
         Console.WriteLine($"{indentation}RecursiveOddWithDepth({n})");
 
@@ -1165,7 +1265,21 @@ internal class Program
         // Spara resultatet, skriv ut med indrag vad metoden returnerar, och returnera resultatet.
         // Jämför utskriften med RecursiveOddWithTrace — vad tillför indraget?
 
-        return 0;
+        if (n == 1) // När n = 1 avslutas rekursionen. När basfallet är uppnått så börjar resultaten skickas tillbaka
+        {
+            Console.WriteLine($"{indentation}Basfall uppnått. Returnerar 1.");
+            return 1;
+        }
+        else
+        {
+            int result = RecursiveOddWithDepth(n - 1, depth + 1) + 2;
+
+            Console.WriteLine($"{indentation}Returnerar {result}.");
+
+            return result;
+        }
+
+        // Varje nytt metodanrop går ett steg nedåt, och varje return går ett steg tillbaka uppåt.
     }
 
     // ============================================================
@@ -1183,7 +1297,10 @@ internal class Program
         // File.WriteAllLines("logg.txt", logMessages);
         // Console.WriteLine($"Sparade {logMessages.Count} rader till logg.txt");
 
-        Console.WriteLine("TODO: Implementera SaveLogToFile.");
+        // Console.WriteLine("TODO: Implementera SaveLogToFile.");
+
+        LogMessages.SaveLogToFile();
+        
     }
 
     #endregion
